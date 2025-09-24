@@ -1,65 +1,58 @@
-Smart Office Network Management System
+# Smart Office Network Manager
 
-Overview
-This project simulates and manages a small office IT network. It tracks devices and users, assigns IPs and VLANs, monitors status and usage, logs events, and provides RBAC for admins vs regular users. It includes a CLI, sample data, and an event simulation script. Optional email alerts fall back to file logging if SMTP is not configured.
+**Smart Office Network Manager** is a Python project that simulates and manages an office IT environment. It tracks devices, users, and VLANs, monitors device status and network usage, logs network events, and triggers alerts for critical incidents. The system provides a CLI, a live web dashboard, and HTML reports for audits and stakeholder visibility.
 
-Highlights (IT/Networking skills demonstrated)
-- IP management per VLAN (simple scheme: 10.<vlan>.0.X)
-- VLAN-aware device tracking and status monitoring
-- Event generation: disconnects, high bandwidth, unauthorized access attempts
-- RBAC for admin-only operations
-- Alerting on critical events (email or file)
+---
 
-Quickstart
-1) Python 3.10+
-2) Install deps:
-   pip install -r requirements.txt
-3) Initialize database and sample data:
-   python -m smart_office.sample_data --init --seed
-4) Explore CLI:
-   python -m smart_office.cli --help | cat
-   python -m smart_office.cli users list
-   python -m smart_office.cli devices list
-5) Run event simulator (press Ctrl+C to stop):
-   python -m smart_office.simulate_events --interval 5
+## **Key Features**
 
-Configuration
-Environment variables (optional):
-- SMARTOFFICE_DB_PATH: SQLite file path (default: ./smart_office.db)
-- SMARTOFFICE_ALERT_EMAIL_FROM: Sender email for SMTP
-- SMARTOFFICE_ALERT_EMAIL_TO: Recipient email for alerts
-- SMARTOFFICE_SMTP_HOST: SMTP server host
-- SMARTOFFICE_SMTP_PORT: SMTP server port (default 587)
-- SMARTOFFICE_SMTP_USER: SMTP username
-- SMARTOFFICE_SMTP_PASS: SMTP password
-- SMARTOFFICE_ALERT_FALLBACK_FILE: File to write alerts if email fails (default: ./alerts/alerts.log)
+### Asset & Network Management
+- Track computers, printers, routers, and users.
+- Assign VLAN-aware IP addresses automatically without conflicts.
+- Monitor device status (online/offline) and usage (Mbps).
 
-Project Structure
-- smart_office/
-  - __init__.py
-  - config.py
-  - db.py
-  - rbac.py
-  - network.py
-  - alerts.py
-  - cli.py
-  - simulate_events.py
-  - sample_data.py
-- alerts/
-  - alerts.log (generated on first alert)
-- requirements.txt
-- README.md
+### Event Logging & Simulation
+- Logs events like device disconnects, high bandwidth usage, and unauthorized access.
+- Event simulator generates realistic bursts of network activity for testing.
 
-Data Model (SQLite)
-- users(id, username, role, email, created_at)
-- devices(id, hostname, device_type, ip_address, vlan_id, mac_address, location, status, usage_mbps, owner_user_id, last_seen, created_at)
-- vlans(id, name, vlan_id, description)
-- events(id, event_type, severity, message, device_id, user_id, created_at)
+### Alerts & Notification
+- Critical events trigger alerts via email if SMTP is configured; otherwise, they are logged to `alerts/alerts.log`.
 
-Safety Notes
-This is a simulation/demo. It does not modify real network devices.
+### Role-Based Access Control (RBAC)
+- Admin-only actions for safe management.
+- Non-admin users cannot perform sensitive operations like adding VLANs or assigning IPs.
 
-License
-MIT
+### Interfaces
+- **CLI:** Manage users, devices, VLANs, and events.
+- **Web dashboard:** FastAPI + Jinja2 shows live device status and recent events.
+- **Reports:** Generates HTML snapshots for audits and stakeholder review.
 
+---
+
+## **Technical Highlights**
+
+- **Python 3.x** backend with modular design.
+- **SQLite** database for storing users, devices, VLANs, and events.
+- **VLAN-aware IP assignment** ensuring no address collisions.
+- **Simulation scripts** for realistic network incidents.
+- **Alerts system** with fallback to file logging.
+- **RBAC enforcement** for operational safety.
+- **Extensible design**: easily integrates real telemetry or additional monitoring tools.
+
+---
+
+## **Real-World Impact**
+
+- Demonstrates core IT/network operations: asset tracking, VLAN/IP management, monitoring, and alerting.
+- Provides operational visibility and accountability for network administrators.
+- Allows testing of incident response workflows in a safe, simulated environment.
+- Prepares for real-world network security and monitoring challenges.
+
+---
+
+## **Getting Started**
+
+### Install dependencies
+```bash
+pip install -r requirements.txt
 
